@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lance Angelo Odulio — IT Support Specialist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1F4;
+    --panel: #FFFFFF;
+    --ink: #1B2A3C;
+    --ink-soft: #4A5A6B;
+    --line: #D6DDE4;
+    --amber: #E8A33D;
+    --teal: #2F9E8F;
+    --teal-dim: #E4F3F1;
+    --amber-dim: #FBF0DE;
+    --mono: 'IBM Plex Mono', monospace;
+    --sans: 'IBM Plex Sans', sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 20px 80px;
+  }
+
+  /* ---------- HERO / STATUS PANEL ---------- */
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 18px;
+    background: var(--ink);
+    color: #fff;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  .panel-header .dots span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+    margin-right: 5px;
+  }
+
+  .hero-body {
+    padding: 36px 28px 30px;
+    display: flex;
+    gap: 26px;
+    align-items: flex-start;
+  }
+
+  .avatar {
+    width: 84px;
+    height: 84px;
+    border-radius: 6px;
+    object-fit: cover;
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+
+  .hero-main { flex: 1; min-width: 0; }
+
+  .status-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--teal);
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(47,158,143,0.5);
+    animation: pulse 2.2s infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot { animation: none; }
+  }
+
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(47,158,143,0.45); }
+    70% { box-shadow: 0 0 0 8px rgba(47,158,143,0); }
+    100% { box-shadow: 0 0 0 0 rgba(47,158,143,0); }
+  }
+
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+
+  .role {
+    font-family: var(--mono);
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+
+  .profile-text {
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+    max-width: 56ch;
+  }
+
+  .field-grid {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    row-gap: 8px;
+    font-size: 13.5px;
+    border-top: 1px dashed var(--line);
+    padding-top: 16px;
+  }
+
+  .field-grid dt {
+    font-family: var(--mono);
+    color: var(--ink-soft);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .field-grid dd a { text-decoration: none; border-bottom: 1px solid var(--line); }
+  .field-grid dd a:hover { border-color: var(--ink); }
+
+  .visa-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--teal-dim);
+    color: var(--teal);
+    padding: 3px 9px;
+    border-radius: 3px;
+    margin-top: 4px;
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section { margin-top: 44px; }
+
+  .sec-label {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .sec-label::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  /* Diagnostics table */
+  .diag {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .diag-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    gap: 12px;
+  }
+
+  .diag-row:last-child { border-bottom: none; }
+
+  .diag-name { font-weight: 500; }
+  .diag-sub { font-family: var(--mono); font-size: 11.5px; color: var(--ink-soft); margin-top: 2px; }
+
+  .badge {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    padding: 3px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .badge.pass { background: var(--teal-dim); color: var(--teal); }
+  .badge.cert { background: var(--amber-dim); color: #9C6B14; }
+
+  /* Case log / experience / projects */
+  .case {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+
+  .case-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .case-id {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    letter-spacing: 0.05em;
+  }
+
+  .case-title {
+    font-weight: 600;
+    font-size: 15.5px;
+  }
+
+  .case-org {
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    margin-bottom: 10px;
+  }
+
+  .case-date {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+
+  .case-body ul {
+    list-style: none;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+  }
+
+  .case-body li {
+    position: relative;
+    padding-left: 14px;
+    margin-bottom: 5px;
+  }
+
+  .case-body li::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--teal);
+    font-family: var(--mono);
+  }
+
+  .case-status {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--teal);
+    letter-spacing: 0.04em;
+  }
+
+  .case-tags {
+    margin-top: 10px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    padding: 2px 7px;
+    border-radius: 3px;
+    color: var(--ink-soft);
+  }
+
+  /* Cert block */
+  .cert-grid {
+    display: grid;
+    gap: 10px;
+  }
+
+  .cert-block {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--amber);
+    border-radius: 4px;
+    padding: 14px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .cert-name { font-weight: 600; font-size: 14px; }
+  .cert-issuer { font-family: var(--mono); font-size: 11px; color: var(--ink-soft); margin-top: 3px; }
+
+  /* Education */
+  .edu-block {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+
+  .edu-degree { font-weight: 600; font-size: 15px; margin-bottom: 3px; }
+  .edu-school { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+
+  .edu-honors {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 56px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-soft);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    h1 { font-size: 23px; }
+    .field-grid { grid-template-columns: 76px 1fr; }
+    .hero-body { padding: 26px 18px 22px; flex-direction: column; }
+    .avatar { width: 64px; height: 64px; }
+    .case-top { flex-direction: column; align-items: flex-start; gap: 2px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="panel">
+    <div class="panel-header">
+      <span>SYSTEM_STATUS.LOG</span>
+      <span class="dots"><span></span><span></span><span></span></span>
+    </div>
+    <div class="hero-body">
+      <div class="hero-main">
+        <div class="status-line">
+          <span class="status-dot"></span>
+          AVAILABLE — OPEN TO IT SUPPORT ROLES
+        </div>
+        <h1>Lance Angelo L. Odulio</h1>
+        <div class="role">IT Support / Technical Support · Dubai, UAE</div>
+
+        <p class="profile-text">
+          Computer Science graduate with hands-on experience troubleshooting hardware, software, and networked systems. Background spans technical documentation, data accuracy, and system record-keeping.
+        </p>
+
+        <dl class="field-grid">
+          <dt>Phone</dt>
+          <dd>+971 52 326 9932</dd>
+          <dt>Email</dt>
+          <dd>lanzodulio@gmail.com</dd>
+          <dt>LinkedIn</dt>
+          <dd><a href="https://www.linkedin.com/in/lance-angelo-odulio" target="_blank" rel="noopener">linkedin.com/in/lance-angelo-odulio</a></dd>
+          <dt>Location</dt>
+          <dd>2C St. Al Karama, Dubai, U.A.E.</dd>
+          <dt>Visa</dt>
+          <dd><span class="visa-tag">● Investor / Partner Visa — Active (23/02/2026–22/02/2028)</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="sec-label">Diagnostics — Core Skills</div>
+    <div class="diag">
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Windows &amp; macOS Troubleshooting</div>
+          <div class="diag-sub">End-user OS support, diagnostics, and repair</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Networking — LAN, Wi-Fi, Router</div>
+          <div class="diag-sub">Cabling, connectivity diagnostics, admin-panel configuration</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Hardware Support — AC / Mechanical / AV</div>
+          <div class="diag-sub">Structured root-cause troubleshooting, sound &amp; AV equipment setup</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Oracle-Based Platforms</div>
+          <div class="diag-sub">Data entry, reporting, internal system records</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Microsoft 365 &amp; Google Workspace</div>
+          <div class="diag-sub">Documentation, collaboration, reporting tools</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Ticketing, Documentation &amp; Record-Keeping</div>
+          <div class="diag-sub">Structured logs, audit trails, standardized templates</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+      <div class="diag-row">
+        <div>
+          <div class="diag-name">Data Accuracy &amp; Quality Control</div>
+          <div class="diag-sub">High-precision encoding, verification, compliance checks</div>
+        </div>
+        <span class="badge pass">PASS</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">Experience Log</div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">On-call Maintenance Technician</div>
+        <span class="case-date">Apr 2026 – Jun 2026</span>
+      </div>
+      <div class="case-org">Trust Property Care — Dubai, UAE</div>
+      <div class="case-body">
+        <ul>
+          <li>Diagnosed and repaired air conditioning, mechanical, and building system faults using structured troubleshooting to identify root causes.</li>
+          <li>Organized work areas and equipment in line with sanitation and operational standards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Sound System Operator</div>
+        <span class="case-date">Jul 2025 – Feb 2026</span>
+      </div>
+      <div class="case-org">Cyberlanz Lights &amp; Sounds — Zambales, Philippines</div>
+      <div class="case-body">
+        <ul>
+          <li>Set up, calibrated, and maintained technical equipment (mixers, amplifiers, microphones) for live events, resolving issues in real time.</li>
+          <li>Managed equipment inventory and ensured reliable operation across multiple events and venues.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Data Entry &amp; C.S.R.</div>
+        <span class="case-date">Oct 2024 – Jun 2025</span>
+      </div>
+      <div class="case-org">Buwelo – Exact Star Subic Bay Corporation — SBMA, Philippines</div>
+      <div class="case-body">
+        <ul>
+          <li>Processed and verified incoming medical faxes and records, ensuring data accuracy and compliance.</li>
+          <li>Composed professional business correspondence and handled outbound calls to resolve data requests.</li>
+          <li>Maintained productivity and accuracy while managing multiple systems during graveyard shifts.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Library Assistant — Systems Support</div>
+        <span class="case-date">2023 – 2024</span>
+      </div>
+      <div class="case-org">President Ramon Magsaysay State University – Castillejos</div>
+      <div class="case-body">
+        <ul>
+          <li>Digitized catalog records and maintained inventory logs, improving system-wide access for students and staff.</li>
+          <li>Assisted with troubleshooting library systems and maintained organized physical and digital archives.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Auditor</div>
+        <span class="case-date">2022 – 2024</span>
+      </div>
+      <div class="case-org">Supreme Student Government – PRMSU</div>
+      <div class="case-body">
+        <ul>
+          <li>Reviewed and verified student council financial records for accuracy and compliance.</li>
+          <li>Streamlined audit documentation by introducing a standardized expense-tracking template.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Admin Assistant (OJT) — IT &amp; Systems Support</div>
+        <span class="case-date">2022 – 2023</span>
+      </div>
+      <div class="case-org">ZAMECO II, Inc. – ISD Department, Philippines</div>
+      <div class="case-body">
+        <ul>
+          <li>Provided clerical and IT support, including encoding, reporting, and basic hardware/software troubleshooting.</li>
+          <li>Assisted in maintaining internal system records using Oracle-based platforms.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Sergeant at Arms &amp; OIC Business Manager</div>
+        <span class="case-date">2021 – 2022</span>
+      </div>
+      <div class="case-org">Supreme Student Government – PRMSU</div>
+      <div class="case-body">
+        <ul>
+          <li>Coordinated logistics for campus events, ensuring smooth event flow and adherence to safety protocols.</li>
+          <li>Drafted and organized activity proposals and reports submitted to faculty advisors.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div class="case-title">Data Encoder</div>
+        <span class="case-date">2019 – 2020</span>
+      </div>
+      <div class="case-org">Manangan Survey Office, Philippines</div>
+      <div class="case-body">
+        <ul>
+          <li>Entered geographic survey data into spreadsheet systems with high attention to accuracy.</li>
+          <li>Supported surveyors with file organization and documentation preparation.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">Case Log — Personal Projects</div>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-id">CASE #01</span><br>
+          <span class="case-title">Home ISP Router Fault — Resolved Without Hardware Swap</span>
+        </div>
+        <span class="case-status">● RESOLVED</span>
+      </div>
+      <div class="case-body">
+        ISP support recommended replacing the modem outright. Instead, diagnosed the issue directly in the router's admin panel (PLDT) and corrected the configuration — restoring connectivity without a hardware replacement.
+      </div>
+      <div class="case-tags">
+        <span class="tag">Root-cause diagnosis</span>
+        <span class="tag">Router admin panel</span>
+        <span class="tag">Cost avoidance</span>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-id">CASE #02</span><br>
+          <span class="case-title">Modern Tech Showcase — Web Build</span>
+        </div>
+        <span class="case-status">● SHIPPED</span>
+      </div>
+      <div class="case-body">
+        Built a static site from scratch in HTML, CSS, and JavaScript comparing the era's top hardware — flagship phone, laptop, printer, and the James Webb Space Telescope — with no framework.
+      </div>
+      <div class="case-tags">
+        <span class="tag">HTML/CSS/JS</span>
+        <span class="tag">No framework</span>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-id">CASE #03</span><br>
+          <span class="case-title">Calculator App — VB.NET</span>
+        </div>
+        <span class="case-status">● SHIPPED</span>
+      </div>
+      <div class="case-body">
+        Coursework project implementing core arithmetic operations and input handling in Visual Basic .NET.
+      </div>
+      <div class="case-tags">
+        <span class="tag">VB.NET</span>
+      </div>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <div>
+          <span class="case-id">CASE #04</span><br>
+          <span class="case-title">Personal PC — Build, Upgrade &amp; Maintenance</span>
+        </div>
+        <span class="case-status">● ONGOING</span>
+      </div>
+      <div class="case-body">
+        Built, upgraded, and self-maintains a personal desktop PC — including component selection, OS reformatting/reinstallation, and home LAN wiring with RJ45 termination.
+      </div>
+      <div class="case-tags">
+        <span class="tag">PC build</span>
+        <span class="tag">OS install</span>
+        <span class="tag">RJ45 / LAN</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">Certifications</div>
+    <div class="cert-grid">
+      <div class="cert-block">
+        <div>
+          <div class="cert-name">A.I. Foundations</div>
+          <div class="cert-issuer">OpenAI Academy</div>
+        </div>
+        <span class="badge cert">CERTIFIED</span>
+      </div>
+      <div class="cert-block">
+        <div>
+          <div class="cert-name">Applied A.I. Foundations</div>
+          <div class="cert-issuer">OpenAI Academy</div>
+        </div>
+        <span class="badge cert">CERTIFIED</span>
+      </div>
+      <div class="cert-block">
+        <div>
+          <div class="cert-name">Agents and Workflows</div>
+          <div class="cert-issuer">OpenAI Academy</div>
+        </div>
+        <span class="badge cert">CERTIFIED</span>
+      </div>
+      <div class="cert-block">
+        <div>
+          <div class="cert-name">Introduction to Critical Infrastructure Protection (ICIP)</div>
+          <div class="cert-issuer">OPSWAT Academy</div>
+        </div>
+        <span class="badge cert">CERTIFIED</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-label">Education</div>
+    <div class="edu-block">
+      <div class="edu-degree">Bachelor of Science in Computer Science</div>
+      <div class="edu-school">President Ramon Magsaysay State University · 2020 – 2024</div>
+      <div class="edu-honors">
+        <span class="tag">Academic Distinction Award</span>
+        <span class="tag">Dean's List</span>
+        <span class="tag">Service Awardee</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>Odulio_Portfolio_v2</span>
+    <span>Based in Dubai, UAE — open to IT Support roles</span>
+  </footer>
+
+</div>
+</body>
+</html>
